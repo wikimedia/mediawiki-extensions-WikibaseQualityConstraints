@@ -256,6 +256,8 @@ return [
 				=> ConstraintCheckerServices::getLexemeLanguageChecker( $services ),
 			$config->get( 'WBQualityConstraintsLabelInLanguageConstraintId' )
 				=> ConstraintCheckerServices::getLabelInLanguageChecker( $services ),
+			$config->get( 'WBQualityConstraintsNoneOfClassConstraintId' )
+				=> ConstraintCheckerServices::getNoneOfClassChecker( $services ),
 		];
 
 		return new DelegatingConstraintChecker(

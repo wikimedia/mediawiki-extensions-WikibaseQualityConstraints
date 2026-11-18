@@ -43,6 +43,7 @@ class ConstraintCheckerServices {
 	public const CONTEMPORARY_CHECKER = 'WBQC_ContemporaryChecker';
 	public const LEXEME_LANGUAGE_CHECKER = 'WBQC_Lexeme_LanguageChecker';
 	public const LABEL_IN_LANGUAGE_CHECKER = 'WBQC_LabelInLanguageChecker';
+	public const NONE_OF_CLASS_CHECKER = 'WBQC_NoneOfClassChecker';
 
 	/** @return mixed */
 	private static function getService( ?MediaWikiServices $services, string $name ) {
@@ -296,6 +297,14 @@ class ConstraintCheckerServices {
 	 */
 	public static function getLabelInLanguageChecker( ?MediaWikiServices $services = null ) {
 		return self::getService( $services, self::LABEL_IN_LANGUAGE_CHECKER );
+	}
+
+	/**
+	 * @param MediaWikiServices|null $services
+	 * @return ConstraintChecker
+	 */
+	public static function getNoneOfClassChecker( ?MediaWikiServices $services = null ) {
+		return self::getService( $services, self::NONE_OF_CLASS_CHECKER );
 	}
 
 }

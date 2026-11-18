@@ -22,6 +22,7 @@ use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\MandatoryQualifiers
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\MultiValueChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\NoBoundsChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\NoneOfChecker;
+use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\NoneOfClassChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\OneOfChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\PropertyScopeChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\QualifierChecker;
@@ -250,4 +251,14 @@ return [
 			ConstraintsServices::getConstraintParameterParser( $services )
 		);
 	},
+
+	ConstraintCheckerServices::NONE_OF_CLASS_CHECKER => static function ( MediaWikiServices $services ): NoneOfClassChecker {
+		return new NoneOfClassChecker(
+			WikibaseServices::getEntityLookup( $services ),
+			ConstraintsServices::getConstraintParameterParser( $services ),
+			ConstraintsServices::getTypeCheckerHelper( $services ),
+			$services->getMainConfig()
+		);
+	},
+
 ];

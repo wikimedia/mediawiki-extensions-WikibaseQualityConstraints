@@ -301,6 +301,15 @@ class DelegatingConstraintCheckerTest extends \MediaWikiIntegrationTestCase {
 				) ),
 			],
 			[
+				'constraint_guid' => 'P1$fd3b2c96-2c5c-4684-9621-9f32d77812a7',
+				'pid' => 1,
+				'constraint_type_qid' => $this->getConstraintTypeItemId( 'NoneOfClass' ),
+				'constraint_parameters' => json_encode( array_merge(
+					$this->relationParameter( 'instance' ),
+					$this->classParameter( [ 'Q2', 'Q3' ] )
+				) ),
+			],
+			[
 				'constraint_guid' => 'P3$0a011ed8-1e2b-470c-a306-fb8ea6953779',
 				'pid' => 3,
 				'constraint_type_qid' => 'Is not inside',

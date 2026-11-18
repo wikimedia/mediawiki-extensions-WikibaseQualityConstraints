@@ -203,6 +203,56 @@ class TypeCheckerHelper {
 	}
 
 	/**
+	 * Checks, if one of the itemId serializations in $classesToCheck
+	 * is contained in the list of $statements
+	 * via properties $relationIds or if it is a subclass of
+	 * one of the items referenced in $statements via $relationIds
+	 *
+	 * @param StatementList $statements
+	 * @param string[] $relationIds
+	 * @param string[] $classesToCheck
+	 *
+	 * @return CachedBool
+	 * @throws SparqlHelperException if SPARQL is used and the query times out or some other error occurs
+	 */
+	public function hasntClassInRelation( StatementList $statements, array $relationIds, array $classesToCheck ) {
+		$metadatas = [];
+
+		foreach ( $this->getBestStatementsByPropertyIds( $statements, $relationIds ) as $statement ) {
+			$mainSnak = $statement->getMainSnak();
+
+			if ( !$this->hasCorrectType( $mainSnak ) ) {
+				continue;
+			}
+
+			/** @var PropertyValueSnak $mainSnak */
+			/** @var EntityIdValue $dataValue */
+			$dataValue = $mainSnak->getDataValue();
+			'@phan-var EntityIdValue $dataValue';
+			$comparativeClass = $dataValue->getEntityId();
+
+			if ( in_array( $comparativeClass->getSerialization(), $classesToCheck ) ) {
+				// discard $metadatas, we know this is fresh
+				return new CachedBool( false, Metadata::blank() );
+			}
+
+			$result = $this->isSubclassOfWithSparqlFallback( $comparativeClass, $classesToCheck );
+			$metadatas[] = $result->getMetadata();
+			if ( $result->getBool() ) {
+				return new CachedBool(
+					false,
+					Metadata::merge( $metadatas )
+				);
+			}
+		}
+
+		return new CachedBool(
+			true,
+			Metadata::merge( $metadatas )
+		);
+	}
+
+	/**
 	 * @param Snak $mainSnak
 	 * @return bool
 	 * @phan-assert PropertyValueSnak $mainSnak
@@ -239,7 +289,7 @@ class TypeCheckerHelper {
 	 * @param PropertyId $propertyId ID of the property that introduced the constraint
 	 * @param EntityId $entityId ID of the entity that does not have the required type
 	 * @param string[] $classes item ID serializations of the classes that $entityId should have
-	 * @param string $checker "type" or "valueType" (for message key)
+	 * @param string $checker "type" or "valueType" or "noneOfClass" (for message key)
 	 * @param string $relation "instance", "subclass", or "instanceOrSubclass" (for message key)
 	 *
 	 * @return ViolationMessage
@@ -265,6 +315,9 @@ class TypeCheckerHelper {
 		// wbqc-violation-message-valueType-instance
 		// wbqc-violation-message-valueType-subclass
 		// wbqc-violation-message-valueType-instanceOrSubclass
+		// wbqc-violation-message-noneOfClass-instance
+		// wbqc-violation-message-noneOfClass-subclass
+		// wbqc-violation-message-noneOfClass-instanceOrSubclass
 		return ( new ViolationMessage( 'wbqc-violation-message-' . $checker . '-' . $relation ) )
 			->withEntityId( $propertyId, Role::CONSTRAINT_PROPERTY )
 			->withEntityId( $entityId, Role::SUBJECT )

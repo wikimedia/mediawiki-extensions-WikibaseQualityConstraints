@@ -22,6 +22,7 @@ use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\MandatoryQualifiers
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\MultiValueChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\NoBoundsChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\NoneOfChecker;
+use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\NoneOfClassChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\OneOfChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\PropertyScopeChecker;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Checker\QualifierChecker;
@@ -104,6 +105,7 @@ class ServicesTest extends MediaWikiIntegrationTestCase {
 			[ DiffWithinRangeChecker::class ],
 			[ TypeChecker::class ],
 			[ ValueTypeChecker::class ],
+			[ NoneOfClassChecker::class ],
 			[ SingleValueChecker::class ],
 			[ MultiValueChecker::class ],
 			[ UniqueValueChecker::class ],

@@ -171,6 +171,54 @@ class TypeCheckerHelperTest extends \PHPUnit\Framework\TestCase {
 		$this->assertTrue( $this->getHelper( $lookup )->hasClassInRelation( $statements, [ 'P31' ], [ 'Q4' ] )->getBool() );
 	}
 
+	public function testHasntClassInRelation_Valid() {
+		$statement1 = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P1' ),
+			new EntityIdValue( new ItemId( 'Q42' ) )
+		) );
+		$statement2 = new Statement(
+			new PropertyValueSnak( new NumericPropertyId( 'P31' ), new EntityIdValue( new ItemId( 'Q100' ) ) )
+		);
+		$statements = new StatementList( $statement1, $statement2 );
+		$this->assertTrue( $this->getHelper()->hasntClassInRelation( $statements, [ 'P31' ], [ 'Q1' ] )->getBool() );
+	}
+
+	public function testHasntClassInRelation_Invalid() {
+		$statement1 = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P1' ),
+			new EntityIdValue( new ItemId( 'Q42' ) )
+		) );
+		$statement2 = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P31' ),
+			new EntityIdValue( new ItemId( 'Q1' ) )
+		) );
+		$statements = new StatementList( $statement1, $statement2 );
+		$this->assertFalse( $this->getHelper()->hasntClassInRelation( $statements, [ 'P31' ], [ 'Q1' ] )->getBool() );
+	}
+
+	public function testHasntClassInRelation_InvalidWithIndirection() {
+		$statement1 = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P1' ),
+			new EntityIdValue( new ItemId( 'Q42' ) )
+		) );
+		$statement2 = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P31' ),
+			new EntityIdValue( new ItemId( 'Q5' ) )
+		) );
+		$statements = new StatementList( $statement1, $statement2 );
+		$subclassPid = self::getDefaultConfig()->get( 'WBQualityConstraintsSubclassOfId' );
+
+		$indirectEntity = NewItem::withId( new ItemId( 'Q5' ) )
+			->andStatement(
+				NewStatement::forProperty( $subclassPid )
+					->withValue( new ItemId( 'Q4' ) )
+			)
+			->build();
+
+		$lookup = new InMemoryEntityLookup( $indirectEntity );
+		$this->assertFalse( $this->getHelper( $lookup )->hasntClassInRelation( $statements, [ 'P31' ], [ 'Q4' ] )->getBool() );
+	}
+
 	/**
 	 * Test the “instance or subclass of” relation.
 	 * The statement list being tested links to Q1 with $firstRelation.
@@ -251,6 +299,36 @@ class TypeCheckerHelperTest extends \PHPUnit\Framework\TestCase {
 		) );
 		$statements = new StatementList( $statement );
 		$this->assertFalse( $this->getHelper()->hasClassInRelation( $statements, [ 'P31' ], [ 'Q4' ] )->getBool() );
+	}
+
+	public function testHasntClassInRelation_IgnoresDeprecatedStatement() {
+		$statement = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P31' ),
+			new EntityIdValue( new ItemId( 'Q1' ) )
+		) );
+		$statement->setRank( Statement::RANK_DEPRECATED );
+		$statements = new StatementList( $statement );
+		$this->assertTrue( $this->getHelper()->hasntClassInRelation( $statements, [ 'P31' ], [ 'Q1' ] )->getBool() );
+	}
+
+	public function testHasntClassInRelation_IgnoresDeprecatedSubclassOfStatement() {
+		$statement = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P31' ),
+			new EntityIdValue( new ItemId( 'Q11' ) ) // Q11 has a deprecated subclass of statement with Q4 as its value
+		) );
+		$statements = new StatementList( $statement );
+		$this->assertTrue( $this->getHelper()->hasntClassInRelation( $statements, [ 'P31' ], [ 'Q4' ] )->getBool() );
+	}
+
+	public function testHasntClassInRelation_IgnoresNonBestSubclassOfStatement() {
+		$statement = new Statement( new PropertyValueSnak(
+			new NumericPropertyId( 'P31' ),
+			new EntityIdValue( new ItemId( 'Q12' ) )
+			// Q12 has a normal-rank subclass of statement with Q4 as its value,
+			// and a preferred-rank subclass of statement with no value
+		) );
+		$statements = new StatementList( $statement );
+		$this->assertTrue( $this->getHelper()->hasntClassInRelation( $statements, [ 'P31' ], [ 'Q4' ] )->getBool() );
 	}
 
 	public static function provideRelations() {
