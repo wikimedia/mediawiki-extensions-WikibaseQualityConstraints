@@ -43,8 +43,8 @@ class CheckingResultsSource implements ResultsSource {
 			$entityResults = $this->delegatingConstraintChecker->checkAgainstConstraintsOnEntityId(
 				$entityId,
 				$constraintIds,
-				[ $this, 'defaultResultsPerContext' ],
-				[ $this, 'defaultResultsPerEntity' ]
+				$this->defaultResultsPerContext( ... ),
+				$this->defaultResultsPerEntity( ... )
 			);
 			foreach ( $entityResults as $result ) {
 				$metadatas[] = $result->getMetadata();
@@ -57,7 +57,7 @@ class CheckingResultsSource implements ResultsSource {
 			$claimResults = $this->delegatingConstraintChecker->checkAgainstConstraintsOnClaimId(
 				$claimId,
 				$constraintIds,
-				[ $this, 'defaultResultsPerContext' ]
+				$this->defaultResultsPerContext( ... )
 			);
 			foreach ( $claimResults as $result ) {
 				$metadatas[] = $result->getMetadata();
@@ -72,13 +72,13 @@ class CheckingResultsSource implements ResultsSource {
 		);
 	}
 
-	public function defaultResultsPerContext( Context $context ): array {
+	private function defaultResultsPerContext( Context $context ): array {
 		return $context->getType() === Context::TYPE_STATEMENT ?
 			[ new NullResult( $context->getCursor() ) ] :
 			[];
 	}
 
-	public function defaultResultsPerEntity( EntityId $entityId ): array {
+	private function defaultResultsPerEntity( EntityId $entityId ): array {
 		return [
 			( new NullResult( new EntityContextCursor( $entityId->getSerialization() ) ) )
 				->withMetadata( Metadata::ofDependencyMetadata(

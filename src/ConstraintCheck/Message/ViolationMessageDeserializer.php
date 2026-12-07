@@ -55,37 +55,32 @@ class ViolationMessageDeserializer implements Deserializer {
 	 * @return ViolationMessage $message with the deserialized argument appended
 	 */
 	private function deserializeArgument( ViolationMessage $message, array $serializedArgument ) {
-		$methods = [
-			ViolationMessage::TYPE_ENTITY_ID => 'deserializeEntityId',
-			ViolationMessage::TYPE_ENTITY_ID_LIST => 'deserializeEntityIdList',
-			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE => 'deserializeItemIdSnakValue',
-			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE_LIST => 'deserializeItemIdSnakValueList',
-			ViolationMessage::TYPE_DATA_VALUE => 'deserializeDataValue',
-			ViolationMessage::TYPE_DATA_VALUE_TYPE => 'deserializeStringByIdentity',
-			ViolationMessage::TYPE_INLINE_CODE => 'deserializeStringByIdentity',
-			ViolationMessage::TYPE_CONSTRAINT_SCOPE => 'deserializeContextType',
-			ViolationMessage::TYPE_CONSTRAINT_SCOPE_LIST => 'deserializeContextTypeList',
-			ViolationMessage::TYPE_PROPERTY_SCOPE => 'deserializeContextType',
-			ViolationMessage::TYPE_PROPERTY_SCOPE_LIST => 'deserializeContextTypeList',
-			ViolationMessage::TYPE_LANGUAGE => 'deserializeStringByIdentity',
-			ViolationMessage::TYPE_LANGUAGE_LIST => 'deserializeStringByIdentity',
-			ViolationMessage::TYPE_MULTILINGUAL_TEXT => 'deserializeMultilingualText',
-		];
-
 		$type = $serializedArgument['t'];
-		$serializedValue = $serializedArgument['v'];
-		$role = $serializedArgument['r'];
-
-		if ( array_key_exists( $type, $methods ) ) {
-			$method = $methods[$type];
-			$value = $this->$method( $serializedValue );
-		} else {
-			throw new InvalidArgumentException(
+		$method = match ( $type ) {
+			ViolationMessage::TYPE_ENTITY_ID => $this->deserializeEntityId( ... ),
+			ViolationMessage::TYPE_ENTITY_ID_LIST => $this->deserializeEntityIdList( ... ),
+			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE => $this->deserializeItemIdSnakValue( ... ),
+			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE_LIST => $this->deserializeItemIdSnakValueList( ... ),
+			ViolationMessage::TYPE_DATA_VALUE => $this->deserializeDataValue( ... ),
+			ViolationMessage::TYPE_DATA_VALUE_TYPE => $this->deserializeStringByIdentity( ... ),
+			ViolationMessage::TYPE_INLINE_CODE => $this->deserializeStringByIdentity( ... ),
+			ViolationMessage::TYPE_CONSTRAINT_SCOPE => $this->deserializeContextType( ... ),
+			ViolationMessage::TYPE_CONSTRAINT_SCOPE_LIST => $this->deserializeContextTypeList( ... ),
+			ViolationMessage::TYPE_PROPERTY_SCOPE => $this->deserializeContextType( ... ),
+			ViolationMessage::TYPE_PROPERTY_SCOPE_LIST => $this->deserializeContextTypeList( ... ),
+			ViolationMessage::TYPE_LANGUAGE => $this->deserializeStringByIdentity( ... ),
+			ViolationMessage::TYPE_LANGUAGE_LIST => $this->deserializeStringByIdentity( ... ),
+			ViolationMessage::TYPE_MULTILINGUAL_TEXT => $this->deserializeMultilingualText( ... ),
+			default => throw new InvalidArgumentException(
 				'Unknown ViolationMessage argument type ' . $type . '!'
-			);
-		}
+			)
+		};
 
-		return $message->withArgument( $type, $role, $value );
+		return $message->withArgument(
+			$type,
+			$serializedArgument['r'],
+			$method( $serializedArgument['v'] )
+		);
 	}
 
 	/**
@@ -109,7 +104,7 @@ class ViolationMessageDeserializer implements Deserializer {
 	 * @return EntityId[]
 	 */
 	private function deserializeEntityIdList( array $entityIdSerializations ) {
-		return array_map( [ $this, 'deserializeEntityId' ], $entityIdSerializations );
+		return array_map( $this->deserializeEntityId( ... ), $entityIdSerializations );
 	}
 
 	/**
@@ -134,7 +129,7 @@ class ViolationMessageDeserializer implements Deserializer {
 	 * @return ItemIdSnakValue[]
 	 */
 	private function deserializeItemIdSnakValueList( $valueSerializations ) {
-		return array_map( [ $this, 'deserializeItemIdSnakValue' ], $valueSerializations );
+		return array_map( $this->deserializeItemIdSnakValue( ... ), $valueSerializations );
 	}
 
 	/**
@@ -171,7 +166,7 @@ class ViolationMessageDeserializer implements Deserializer {
 	 * @return string[] Context::TYPE_* constants
 	 */
 	private function deserializeContextTypeList( array $contextTypeAbbreviations ) {
-		return array_map( [ $this, 'deserializeContextType' ], $contextTypeAbbreviations );
+		return array_map( $this->deserializeContextType( ... ), $contextTypeAbbreviations );
 	}
 
 	/**

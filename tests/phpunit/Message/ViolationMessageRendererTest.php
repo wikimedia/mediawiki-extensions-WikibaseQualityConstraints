@@ -289,10 +289,11 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 					return [ Message::rawParam( $value ) ];
 				}
 			} );
-		$renderFunction = [ $renderMock, 'render' ];
+		$renderFunction = $renderMock->render( ... );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderList( $valueList, $role, $renderFunction );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderList( $valueList, $role, $renderFunction );
 
 		$this->assertEquals(
 			[
@@ -314,10 +315,11 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->getMock();
 		$renderMock->expects( $this->never() )
 			->method( 'render' );
-		$renderFunction = [ $renderMock, 'render' ];
+		$renderFunction = $renderMock->render( ... );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderList( $valueList, $role, $renderFunction );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderList( $valueList, $role, $renderFunction );
 
 		$this->assertEquals(
 			[
@@ -342,10 +344,11 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 				$this->assertSame( $role, $actualRole );
 				return [ Message::rawParam( $value ) ];
 			} );
-		$renderFunction = [ $renderMock, 'render' ];
+		$renderFunction = $renderMock->render( ... );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderList( $valueList, $role, $renderFunction );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderList( $valueList, $role, $renderFunction );
 
 		$this->assertEquals(
 			[
@@ -371,10 +374,11 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( [ Message::rawParam(
 				'<span class="wbqc-role wbqc-role-object">' . $valueList[0] . '</span>'
 			) ] );
-		$renderFunction = [ $renderMock, 'render' ];
+		$renderFunction = $renderMock->render( ... );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderList( $valueList, $role, $renderFunction );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderList( $valueList, $role, $renderFunction );
 
 		$this->assertEquals(
 			[
@@ -396,8 +400,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<test property>' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderEntityId( $entityId, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderEntityId( $entityId, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '<test property>' ) ],
@@ -414,8 +419,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<test property>' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderEntityId( $entityId, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderEntityId( $entityId, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '<span class="wbqc-role wbqc-role-predicate"><test property></span>' ) ],
@@ -432,8 +438,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturnCallback( [ new PlainEntityIdFormatter(), 'formatEntityId' ] );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderEntityIdList( $entityIdList, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderEntityIdList( $entityIdList, $role );
 
 		$this->assertEquals(
 			[
@@ -455,8 +462,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<test item>' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderEntityIdList( $entityIdList, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderEntityIdList( $entityIdList, $role );
 
 		$this->assertEquals(
 			[
@@ -479,8 +487,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<test item>' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderItemIdSnakValue( $itemIdSnakValue, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderItemIdSnakValue( $itemIdSnakValue, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '<test item>' ) ],
@@ -497,8 +506,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->method( 'formatEntityId' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderItemIdSnakValue( $itemIdSnakValue, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderItemIdSnakValue( $itemIdSnakValue, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam(
@@ -519,8 +529,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->method( 'formatEntityId' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderItemIdSnakValue( $itemIdSnakValue, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderItemIdSnakValue( $itemIdSnakValue, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam(
@@ -542,8 +553,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<test item>' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderItemIdSnakValue( $itemIdSnakValue, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderItemIdSnakValue( $itemIdSnakValue, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '<span class="wbqc-role wbqc-role-object"><test item></span>' ) ],
@@ -563,8 +575,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturnCallback( [ new PlainEntityIdFormatter(), 'formatEntityId' ] );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderItemIdSnakValueList( $valueList, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderItemIdSnakValueList( $valueList, $role );
 
 		$this->assertEquals(
 			[
@@ -586,8 +599,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<test item>' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderItemIdSnakValueList( $valueList, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderItemIdSnakValueList( $valueList, $role );
 
 		$this->assertEquals(
 			[
@@ -609,8 +623,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<a&amp;nbsp;string>' );
 		$renderer = $this->newViolationMessageRenderer( null, $dataValueFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderDataValue( $dataValue, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderDataValue( $dataValue, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '<a&amp;nbsp;string>' ) ],
@@ -627,8 +642,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( 'test' );
 		$renderer = $this->newViolationMessageRenderer( null, $dataValueFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderDataValue( $dataValue, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderDataValue( $dataValue, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '<span class="wbqc-role wbqc-role-object">test</span>' ) ],
@@ -641,8 +657,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$role = null;
 		$renderer = $this->newViolationMessageRenderer();
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderDataValueType( $dataValueType, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderDataValueType( $dataValueType, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '(datatypes-type-string)' ) ],
@@ -655,8 +672,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$role = null;
 		$renderer = $this->newViolationMessageRenderer();
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderDataValueType( $dataValueType, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderDataValueType( $dataValueType, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '(wbqc-dataValueType-wikibase-entityid)' ) ],
@@ -669,8 +687,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$role = null;
 		$renderer = $this->newViolationMessageRenderer();
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderInlineCode( $code, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderInlineCode( $code, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( '<code>https?://[^/]+/.*</code>' ) ],
@@ -683,8 +702,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$role = null;
 		$renderer = $this->newViolationMessageRenderer();
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderInlineCode( $code, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderInlineCode( $code, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam(
@@ -701,8 +721,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$role = Role::CONSTRAINT_PARAMETER_VALUE;
 		$renderer = $this->newViolationMessageRenderer();
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderInlineCode( $code, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderInlineCode( $code, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam(
@@ -735,8 +756,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		] );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter, null, $config );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderConstraintScope( $scope, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderConstraintScope( $scope, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam( $returnValue ) ],
@@ -760,8 +782,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->method( 'formatEntityId' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderConstraintScope( $scope, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderConstraintScope( $scope, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam(
@@ -778,8 +801,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$role = Role::CONSTRAINT_PARAMETER_VALUE;
 		$renderer = $this->newViolationMessageRenderer();
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderConstraintScope( $scope, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderConstraintScope( $scope, $role );
 
 		$this->assertEquals(
 			[ Message::rawParam(
@@ -798,8 +822,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturnCallback( [ new PlainEntityIdFormatter(), 'formatEntityId' ] );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderConstraintScopeList( $scopeList, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderConstraintScopeList( $scopeList, $role );
 
 		$this->assertEquals(
 			[
@@ -821,8 +846,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 			->willReturn( '<test scope>' );
 		$renderer = $this->newViolationMessageRenderer( $entityIdFormatter );
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderConstraintScopeList( $scopeList, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderConstraintScopeList( $scopeList, $role );
 
 		$html = '<span class="wbqc-role wbqc-role-constraint-parameter-value"><test scope></span>';
 		$this->assertEquals(
@@ -840,8 +866,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$role = null;
 		$renderer = $this->newViolationMessageRenderer();
 
-		$params = TestingAccessWrapper::newFromObject( $renderer )
-			->renderLanguage( $languageCode, $role );
+		/** @var ViolationMessageRenderer $wrapper */
+		$wrapper = TestingAccessWrapper::newFromObject( $renderer );
+		$params = $wrapper->renderLanguage( $languageCode, $role );
 
 		$this->assertEquals(
 			[

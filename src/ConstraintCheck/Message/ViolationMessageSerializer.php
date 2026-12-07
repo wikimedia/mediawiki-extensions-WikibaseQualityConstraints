@@ -50,43 +50,32 @@ class ViolationMessageSerializer implements Serializer {
 	 * @return array [ 't' => ViolationMessage::TYPE_*, 'v' => serialized value, 'r' => $role ]
 	 */
 	private function serializeArgument( array $argument ): array {
-		$methods = [
-			ViolationMessage::TYPE_ENTITY_ID => 'serializeEntityId',
-			ViolationMessage::TYPE_ENTITY_ID_LIST => 'serializeEntityIdList',
-			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE => 'serializeItemIdSnakValue',
-			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE_LIST => 'serializeItemIdSnakValueList',
-			ViolationMessage::TYPE_DATA_VALUE => 'serializeDataValue',
-			ViolationMessage::TYPE_DATA_VALUE_TYPE => 'serializeStringByIdentity',
-			ViolationMessage::TYPE_INLINE_CODE => 'serializeStringByIdentity',
-			ViolationMessage::TYPE_CONSTRAINT_SCOPE => 'serializeContextType',
-			ViolationMessage::TYPE_CONSTRAINT_SCOPE_LIST => 'serializeContextTypeList',
-			ViolationMessage::TYPE_PROPERTY_SCOPE => 'serializeContextType',
-			ViolationMessage::TYPE_PROPERTY_SCOPE_LIST => 'serializeContextTypeList',
-			ViolationMessage::TYPE_LANGUAGE => 'serializeStringByIdentity',
-			ViolationMessage::TYPE_LANGUAGE_LIST => 'serializeStringListByIdentity',
-			ViolationMessage::TYPE_MULTILINGUAL_TEXT => 'serializeMultilingualText',
-		];
-
 		$type = $argument['type'];
-		$value = $argument['value'];
-		$role = $argument['role'];
-
-		if ( array_key_exists( $type, $methods ) ) {
-			$method = $methods[$type];
-			$serializedValue = $this->$method( $value );
-		} else {
-			throw new InvalidArgumentException(
+		$method = match ( $type ) {
+			ViolationMessage::TYPE_ENTITY_ID => $this->serializeEntityId( ... ),
+			ViolationMessage::TYPE_ENTITY_ID_LIST => $this->serializeEntityIdList( ... ),
+			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE => $this->serializeItemIdSnakValue( ... ),
+			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE_LIST => $this->serializeItemIdSnakValueList( ... ),
+			ViolationMessage::TYPE_DATA_VALUE => $this->serializeDataValue( ... ),
+			ViolationMessage::TYPE_DATA_VALUE_TYPE => $this->serializeStringByIdentity( ... ),
+			ViolationMessage::TYPE_INLINE_CODE => $this->serializeStringByIdentity( ... ),
+			ViolationMessage::TYPE_CONSTRAINT_SCOPE => $this->serializeContextType( ... ),
+			ViolationMessage::TYPE_CONSTRAINT_SCOPE_LIST => $this->serializeContextTypeList( ... ),
+			ViolationMessage::TYPE_PROPERTY_SCOPE => $this->serializeContextType( ... ),
+			ViolationMessage::TYPE_PROPERTY_SCOPE_LIST => $this->serializeContextTypeList( ... ),
+			ViolationMessage::TYPE_LANGUAGE => $this->serializeStringByIdentity( ... ),
+			ViolationMessage::TYPE_LANGUAGE_LIST => $this->serializeStringListByIdentity( ... ),
+			ViolationMessage::TYPE_MULTILINGUAL_TEXT => $this->serializeMultilingualText( ... ),
+			default => throw new InvalidArgumentException(
 				'Unknown ViolationMessage argument type ' . $type . '!'
-			);
-		}
+			)
+		};
 
-		$serialized = [
+		return [
 			't' => $type,
-			'v' => $serializedValue,
-			'r' => $role,
+			'v' => $method( $argument['value'] ),
+			'r' => $argument['role'],
 		];
-
-		return $serialized;
 	}
 
 	/**
@@ -119,7 +108,7 @@ class ViolationMessageSerializer implements Serializer {
 	 * @return string[] entity ID serializations
 	 */
 	private function serializeEntityIdList( array $entityIdList ): array {
-		return array_map( [ $this, 'serializeEntityId' ], $entityIdList );
+		return array_map( $this->serializeEntityId( ... ), $entityIdList );
 	}
 
 	/**
@@ -149,7 +138,7 @@ class ViolationMessageSerializer implements Serializer {
 	 * @return string[] array of entity ID serializations, '::somevalue's or '::novalue's
 	 */
 	private function serializeItemIdSnakValueList( array $valueList ): array {
-		return array_map( [ $this, 'serializeItemIdSnakValue' ], $valueList );
+		return array_map( $this->serializeItemIdSnakValue( ... ), $valueList );
 	}
 
 	/**
@@ -186,7 +175,7 @@ class ViolationMessageSerializer implements Serializer {
 	 * @return string[] abbreviated context types
 	 */
 	private function serializeContextTypeList( array $contextTypeList ): array {
-		return array_map( [ $this, 'serializeContextType' ], $contextTypeList );
+		return array_map( $this->serializeContextType( ... ), $contextTypeList );
 	}
 
 	/**

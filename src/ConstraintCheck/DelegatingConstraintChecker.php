@@ -158,6 +158,9 @@ class DelegatingConstraintChecker {
 		return [];
 	}
 
+	/**
+	 * @return string[]
+	 */
 	private function getValidContextTypes( Constraint $constraint ): array {
 		if ( !array_key_exists( $constraint->getConstraintTypeItemId(), $this->checkerMap ) ) {
 			return [
@@ -167,20 +170,23 @@ class DelegatingConstraintChecker {
 			];
 		}
 
-		return array_keys( array_filter(
+		return array_keys( array_diff(
 			$this->checkerMap[$constraint->getConstraintTypeItemId()]->getSupportedContextTypes(),
-			static fn ( $status ) => $status !== CheckResult::STATUS_NOT_IN_SCOPE
+			[ CheckResult::STATUS_NOT_IN_SCOPE ]
 		) );
 	}
 
+	/**
+	 * @return string[]
+	 */
 	private function getValidEntityTypes( Constraint $constraint ): array {
 		if ( !array_key_exists( $constraint->getConstraintTypeItemId(), $this->checkerMap ) ) {
 			return array_keys( ConstraintChecker::ALL_ENTITY_TYPES_SUPPORTED );
 		}
 
-		return array_keys( array_filter(
+		return array_keys( array_diff(
 			$this->checkerMap[$constraint->getConstraintTypeItemId()]->getSupportedEntityTypes(),
-			static fn ( $status ) => $status !== CheckResult::STATUS_NOT_IN_SCOPE
+			[ CheckResult::STATUS_NOT_IN_SCOPE ]
 		) );
 	}
 

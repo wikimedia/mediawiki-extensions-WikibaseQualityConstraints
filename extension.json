@@ -1,5 +1,4 @@
 {
-	"load_composer_autoloader": true,
 	"name": "WikibaseQualityConstraints",
 	"author": [
 		"BP2014N1",
@@ -708,6 +707,7 @@
 			"public": true
 		}
 	},
+	"load_composer_autoloader": true,
 	"AutoloadNamespaces": {
 		"WikibaseQuality\\ConstraintReport\\": "src/",
 		"WikibaseQuality\\ConstraintReport\\Maintenance\\": "maintenance/"

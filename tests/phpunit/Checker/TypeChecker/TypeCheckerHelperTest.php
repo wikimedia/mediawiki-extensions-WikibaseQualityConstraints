@@ -62,7 +62,7 @@ class TypeCheckerHelperTest extends \PHPUnit\Framework\TestCase {
 		$spy = $this->createMock( EntityLookup::class );
 		$spy->expects( $this->exactly( $maxEntities ) )
 			->method( 'getEntity' )
-			->willReturnCallback( [ $lookup, 'getEntity' ] );
+			->willReturnCallback( $lookup->getEntity( ... ) );
 
 		return $spy;
 	}

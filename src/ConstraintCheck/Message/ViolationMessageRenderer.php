@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 
 namespace WikibaseQuality\ConstraintReport\ConstraintCheck\Message;
 
+use Closure;
 use DataValues\DataValue;
 use InvalidArgumentException;
 use LogicException;
@@ -92,46 +93,38 @@ class ViolationMessageRenderer {
 	 * @return MessageParam[] params (for Message::params)
 	 */
 	protected function renderArgument( array $argument ): array {
-		$methods = [
-			ViolationMessage::TYPE_ENTITY_ID => 'renderEntityId',
-			ViolationMessage::TYPE_ENTITY_ID_LIST => 'renderEntityIdList',
-			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE => 'renderItemIdSnakValue',
-			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE_LIST => 'renderItemIdSnakValueList',
-			ViolationMessage::TYPE_DATA_VALUE => 'renderDataValue',
-			ViolationMessage::TYPE_DATA_VALUE_TYPE => 'renderDataValueType',
-			ViolationMessage::TYPE_INLINE_CODE => 'renderInlineCode',
-			ViolationMessage::TYPE_CONSTRAINT_SCOPE => 'renderConstraintScope',
-			ViolationMessage::TYPE_CONSTRAINT_SCOPE_LIST => 'renderConstraintScopeList',
-			ViolationMessage::TYPE_PROPERTY_SCOPE => 'renderPropertyScope',
-			ViolationMessage::TYPE_PROPERTY_SCOPE_LIST => 'renderPropertyScopeList',
-			ViolationMessage::TYPE_LANGUAGE => 'renderLanguage',
-			ViolationMessage::TYPE_LANGUAGE_LIST => 'renderLanguageList',
-		];
-
 		$type = $argument['type'];
-		$value = $argument['value'];
-		$role = $argument['role'];
-
-		if ( array_key_exists( $type, $methods ) ) {
-			$method = $methods[$type];
-			$params = $this->$method( $value, $role );
-		} else {
-			throw new InvalidArgumentException(
+		$method = match ( $type ) {
+			ViolationMessage::TYPE_ENTITY_ID => $this->renderEntityId( ... ),
+			ViolationMessage::TYPE_ENTITY_ID_LIST => $this->renderEntityIdList( ... ),
+			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE => $this->renderItemIdSnakValue( ... ),
+			ViolationMessage::TYPE_ITEM_ID_SNAK_VALUE_LIST => $this->renderItemIdSnakValueList( ... ),
+			ViolationMessage::TYPE_DATA_VALUE => $this->renderDataValue( ... ),
+			ViolationMessage::TYPE_DATA_VALUE_TYPE => $this->renderDataValueType( ... ),
+			ViolationMessage::TYPE_INLINE_CODE => $this->renderInlineCode( ... ),
+			ViolationMessage::TYPE_CONSTRAINT_SCOPE => $this->renderConstraintScope( ... ),
+			ViolationMessage::TYPE_CONSTRAINT_SCOPE_LIST => $this->renderConstraintScopeList( ... ),
+			ViolationMessage::TYPE_PROPERTY_SCOPE => $this->renderPropertyScope( ... ),
+			ViolationMessage::TYPE_PROPERTY_SCOPE_LIST => $this->renderPropertyScopeList( ... ),
+			ViolationMessage::TYPE_LANGUAGE => $this->renderLanguage( ... ),
+			ViolationMessage::TYPE_LANGUAGE_LIST => $this->renderLanguageList( ... ),
+			// For TYPE_MULTILINGUAL_TEXT see MultilingualTextViolationMessageRenderer
+			default => throw new InvalidArgumentException(
 				'Unknown ViolationMessage argument type ' . $type . '!'
-			);
-		}
+			)
+		};
 
-		return $params;
+		return $method( $argument['value'], $argument['role'] );
 	}
 
 	/**
 	 * @param array $list
 	 * @param string|null $role one of the Role::* constants
-	 * @param callable $render must accept $list elements and $role as parameters
+	 * @param Closure $render must accept $list elements and $role as parameters
 	 * and return a single-element array with a raw message param (i. e. [ Message::rawParam( … ) ])
 	 * @return MessageParam[] list of parameters as accepted by Message::params()
 	 */
-	private function renderList( array $list, ?string $role, callable $render ): array {
+	private function renderList( array $list, ?string $role, Closure $render ): array {
 		if ( $list === [] ) {
 			return [
 				Message::numParam( 0 ),
@@ -182,7 +175,7 @@ class ViolationMessageRenderer {
 	 * @return MessageParam[] list of parameters as accepted by Message::params()
 	 */
 	private function renderEntityIdList( array $entityIdList, ?string $role ): array {
-		return $this->renderList( $entityIdList, $role, [ $this, 'renderEntityId' ] );
+		return $this->renderList( $entityIdList, $role, $this->renderEntityId( ... ) );
 	}
 
 	/**
@@ -223,7 +216,7 @@ class ViolationMessageRenderer {
 	 * @return MessageParam[] list of parameters as accepted by Message::params()
 	 */
 	private function renderItemIdSnakValueList( array $valueList, ?string $role ): array {
-		return $this->renderList( $valueList, $role, [ $this, 'renderItemIdSnakValue' ] );
+		return $this->renderList( $valueList, $role, $this->renderItemIdSnakValue( ... ) );
 	}
 
 	/**
@@ -316,7 +309,7 @@ class ViolationMessageRenderer {
 	 * @return MessageParam[] list of parameters as accepted by Message::params()
 	 */
 	private function renderConstraintScopeList( array $scopeList, ?string $role ): array {
-		return $this->renderList( $scopeList, $role, [ $this, 'renderConstraintScope' ] );
+		return $this->renderList( $scopeList, $role, $this->renderConstraintScope( ... ) );
 	}
 
 	/**
@@ -351,7 +344,7 @@ class ViolationMessageRenderer {
 	 * @return MessageParam[] list of parameters as accepted by Message::params()
 	 */
 	private function renderPropertyScopeList( array $scopeList, ?string $role ): array {
-		return $this->renderList( $scopeList, $role, [ $this, 'renderPropertyScope' ] );
+		return $this->renderList( $scopeList, $role, $this->renderPropertyScope( ... ) );
 	}
 
 	/**
@@ -377,7 +370,7 @@ class ViolationMessageRenderer {
 	 * @return MessageParam[] list of parameters as accepted by Message::params()
 	 */
 	private function renderLanguageList( array $languageCodes, ?string $role ): array {
-		return $this->renderList( $languageCodes, $role, [ $this, 'renderLanguage' ] );
+		return $this->renderList( $languageCodes, $role, $this->renderLanguage( ... ) );
 	}
 
 }
