@@ -469,7 +469,7 @@ class FormatCheckerTest extends \MediaWikiIntegrationTestCase {
 			->getMock();
 		$sparqlHelper->method( 'matchesRegularExpression' )
 			->willReturnCallback(
-				function ( $text, $regex ) {
+				static function ( $text, $regex ) {
 					$pattern = '/^(?:' . str_replace( '/', '\/', $regex ) . ')$/u';
 					return (bool)preg_match( $pattern, $text );
 				}

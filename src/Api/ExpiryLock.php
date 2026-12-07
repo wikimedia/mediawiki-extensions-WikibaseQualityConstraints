@@ -52,7 +52,6 @@ class ExpiryLock {
 	 * @throws \Wikimedia\Assert\ParameterTypeException
 	 */
 	public function lock( string $id, ConvertibleTimestamp $expiryTimestamp ): bool {
-
 		$cacheId = $this->makeKey( $id );
 
 		if ( !$this->isLockedInternal( $cacheId ) ) {

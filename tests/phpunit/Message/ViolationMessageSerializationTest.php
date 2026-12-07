@@ -55,7 +55,6 @@ class ViolationMessageSerializationTest extends \PHPUnit\Framework\TestCase {
 	 * @dataProvider provideViolationMessages
 	 */
 	public function testSerializeDeserialize( ViolationMessage $message ) {
-
 		$serialized = $this->serializer->serialize( $message );
 		$deserialized = $this->deserializer->deserialize( $serialized );
 

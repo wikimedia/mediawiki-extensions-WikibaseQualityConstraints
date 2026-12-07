@@ -440,9 +440,7 @@ class DelegatingConstraintCheckerTest extends \MediaWikiIntegrationTestCase {
 		];
 		$this->constraintCount = count( array_filter(
 			$constraints,
-			function ( $constraint ) {
-				return $constraint['pid'] === 1;
-			}
+			static fn ( $constraint ) => $constraint['pid'] === 1
 		) );
 
 		$this->getDb()->newInsertQueryBuilder()
@@ -507,9 +505,9 @@ class DelegatingConstraintCheckerTest extends \MediaWikiIntegrationTestCase {
 		$result = $this->constraintChecker->checkAgainstConstraintsOnEntityId(
 			$entity->getId(),
 			null,
-			function ( Context $context ) {
-				return [ new NullResult( $context->getCursor() ) ];
-			}
+			static fn ( Context $context ) => [
+				new NullResult( $context->getCursor() ),
+			]
 		);
 
 		$this->assertCount( 2, $result );
@@ -523,9 +521,9 @@ class DelegatingConstraintCheckerTest extends \MediaWikiIntegrationTestCase {
 			$entity->getId(),
 			null,
 			null,
-			function ( EntityId $entityId ) {
-				return [ new NullResult( new EntityContextCursor( $entityId->getSerialization() ) ) ];
-			}
+			static fn ( EntityId $entityId ) => [
+				new NullResult( new EntityContextCursor( $entityId->getSerialization() ) ),
+			]
 		);
 
 		$this->assertCount( 1, $result );

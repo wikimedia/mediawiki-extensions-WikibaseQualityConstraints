@@ -468,9 +468,11 @@ EOF;
 						$endpoint === $primaryEndpoint ? $primaryResult : $additionalResults[ $endpoint ]
 					);
 				} )
-			->with( $query, $this->callback( function ( $endpoint ) use ( $additionalResults, $primaryEndpoint ) {
-				return $endpoint === $primaryEndpoint || array_key_exists( $endpoint, $additionalResults );
-			} ) );
+			->with(
+				$query,
+				$this->callback( static fn ( $endpoint ) => $endpoint === $primaryEndpoint ||
+					array_key_exists( $endpoint, $additionalResults ) )
+			);
 
 		$this->assertEquals(
 			$expectedResult,
@@ -518,9 +520,11 @@ EOF;
 						$endpoint === $primaryEndpoint ? $primaryResult : $additionalResults[ $endpoint ]
 					);
 				} )
-			->with( $query, $this->callback( function ( $endpoint ) use ( $additionalResults, $primaryEndpoint ) {
-				return $endpoint === $primaryEndpoint || array_key_exists( $endpoint, $additionalResults );
-			} ) );
+			->with(
+				$query,
+				$this->callback( static fn ( $endpoint ) => $endpoint === $primaryEndpoint ||
+					array_key_exists( $endpoint, $additionalResults ) )
+			);
 
 		$this->assertEquals(
 			$expectedResult,
@@ -801,9 +805,9 @@ EOF;
 
 		$requestMock = $this->createMock( MWHttpRequest::class );
 		$requestMock->method( 'getResponseHeader' )
-			->with( $this->callback( function ( $headerName ) {
-				return strtolower( $headerName ) === 'retry-after';
-			} ) )
+			->with(
+				$this->callback( static fn ( $header ) => strtolower( $header ) === 'retry-after' )
+			)
 			->willReturn( (string)$retryAfter );
 		$requestMock->method( 'getStatus' )
 			->willReturn( 429 );
@@ -819,11 +823,10 @@ EOF;
 		$loggingHelper = $this->getLoggingHelperExpectingRetryAfterPresent( new ConvertibleTimestamp( $expectedTimestamp ) );
 		$lock->expects( $this->once() )
 			->method( 'lock' )
-			->with( SparqlHelper::EXPIRY_LOCK_ID,
-				$this->callback( function ( $actualTimestamp ) use ( $expectedTimestamp ) {
-					$actualUnixTime = $actualTimestamp->format( 'U' );
-					return $actualUnixTime == $expectedTimestamp;
-				} )
+			->with(
+				SparqlHelper::EXPIRY_LOCK_ID,
+				$this->callback( static fn ( $actualTimestamp ) =>
+					$actualTimestamp->format( 'U' ) == $expectedTimestamp )
 			);
 
 		$sparqlHelper = TestingAccessWrapper::newFromObject( new SparqlHelper(
@@ -922,7 +925,6 @@ EOF;
 	}
 
 	public function testRunQuerySetsLock_if429HeadersPresentAndRetryAfterMalformed(): void {
-
 		$requestFactoryMock = $this->getMock429RequestFactory( [ 'Retry-After' => 'malformedthing' ] );
 
 		$config = self::getDefaultConfig();
@@ -961,12 +963,8 @@ EOF;
 			->method( 'lock' )
 			->with(
 				$expectedLockId,
-				$this->callback(
-					function ( $actualTimestamp ) use ( $expectedLockExpiryTimestamp ) {
-						$actualUnixTime = $actualTimestamp->format( 'U' );
-						return $actualUnixTime == $expectedLockExpiryTimestamp;
-					}
-				)
+				$this->callback( static fn ( $actualTimestamp ) =>
+					$actualTimestamp->format( 'U' ) == $expectedLockExpiryTimestamp )
 			);
 		return $lock;
 	}
@@ -1020,7 +1018,7 @@ EOF;
 		$requestFactory->expects( $this->atLeastOnce() )
 			->method( 'create' )
 			->with(
-				$this->callback( function ( $url ) {
+				$this->callback( static function ( $url ) {
 					$query = substr( $url, strpos( $url, '?query=' ) );
 					$query = substr( $query, strlen( '?query=' ) );
 					$query = substr( $query, 0, strpos( $query, '&format=' ) );

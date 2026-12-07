@@ -138,7 +138,6 @@ class DelegatingConstraintChecker {
 		?array $constraintIds = null,
 		?callable $defaultResults = null
 	): array {
-
 		$parsedGuid = $this->statementGuidParser->parse( $guid );
 		$entityId = $parsedGuid->getEntityId();
 		$entity = $this->entityLookup->getEntity( $entityId );

@@ -63,7 +63,7 @@ class CachingResultsSourceTest extends \PHPUnit\Framework\TestCase {
 	private function getCheckResultSerializer() {
 		$mock = $this->createMock( CheckResultSerializer::class );
 		$mock->method( 'serialize' )
-			->willReturnCallback( function ( CheckResult $checkResult ) {
+			->willReturnCallback( static function ( CheckResult $checkResult ) {
 				$entityId = $checkResult->getContextCursor()->getEntityId();
 				if ( $checkResult instanceof NullResult ) {
 					return [ 'NullResult for ' . $entityId ];
@@ -567,9 +567,7 @@ class CachingResultsSourceTest extends \PHPUnit\Framework\TestCase {
 			$resultsCache,
 			$metaDataAccessor
 		);
-		$cachingResultsSource->setMicrotimeFunction( function () use ( $now ) {
-			return $now;
-		} );
+		$cachingResultsSource->setMicrotimeFunction( static fn () => $now );
 
 		$q5 = new ItemId( 'Q5' );
 		$value = [
@@ -639,9 +637,7 @@ class CachingResultsSourceTest extends \PHPUnit\Framework\TestCase {
 			$metaDataAccessor,
 			[ $this->getCheckResult( 'Q5' )->getConstraint()->getConstraintTypeItemId() ]
 		);
-		$cachingResultsSource->setMicrotimeFunction( function () use ( $now ) {
-			return $now;
-		} );
+		$cachingResultsSource->setMicrotimeFunction( static fn () => $now );
 
 		$q5 = new ItemId( 'Q5' );
 		$value = [

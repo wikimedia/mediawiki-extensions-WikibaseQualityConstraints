@@ -91,9 +91,9 @@ class CheckConstraintParametersTest extends ApiTestCase {
 
 			$violationMessageRenderer = $this->createMock( ViolationMessageRenderer::class );
 			$violationMessageRenderer->method( 'render' )
-				->willReturnCallback( function ( ViolationMessage $violationMessage ) {
-					return $violationMessage->getMessageKey();
-				} );
+				->willReturnCallback(
+					static fn ( ViolationMessage $violationMessage ) => $violationMessage->getMessageKey()
+				);
 			$violationMessageRendererFactory = $this->createMock( ViolationMessageRendererFactory::class );
 			$violationMessageRendererFactory->method( 'getViolationMessageRenderer' )
 				->willReturn( $violationMessageRenderer );
@@ -139,7 +139,7 @@ class CheckConstraintParametersTest extends ApiTestCase {
 	}
 
 	public function testReportForNonexistentProperty() {
-		$this->checkConstraintParametersOnPropertyId = fn ( $propertyId ) => [];
+		$this->checkConstraintParametersOnPropertyId = static fn ( $propertyId ) => [];
 
 		$result = $this->doRequest(
 			[ CheckConstraintParameters::PARAM_PROPERTY_ID => self::P1 ]
@@ -149,7 +149,7 @@ class CheckConstraintParametersTest extends ApiTestCase {
 	}
 
 	public function testReportForNonexistentConstraint() {
-		$this->checkConstraintParametersOnConstraintId = fn ( $constraintId ) => null;
+		$this->checkConstraintParametersOnConstraintId = static fn ( $constraintId ) => null;
 
 		$result = $this->doRequest(
 			[ CheckConstraintParameters::PARAM_CONSTRAINT_ID => self::P1_NONEXISTENT ]
@@ -168,7 +168,7 @@ class CheckConstraintParametersTest extends ApiTestCase {
 	}
 
 	public function testReportForGoodConstraint() {
-		$this->checkConstraintParametersOnConstraintId = fn ( $constraintId ) => [];
+		$this->checkConstraintParametersOnConstraintId = static fn ( $constraintId ) => [];
 
 		$result = $this->doRequest(
 			[
@@ -307,11 +307,7 @@ class CheckConstraintParametersTest extends ApiTestCase {
 		$this->checkConstraintParametersOnConstraintId = function ( $constraintid ) {
 			return [ new ConstraintParameterException( $this->testMessage ) ];
 		};
-		$this->checkConstraintParametersOnPropertyId = function ( $propertyId ) {
-			return [
-				self::P2_GOOD => [],
-			];
-		};
+		$this->checkConstraintParametersOnPropertyId = static fn () => [ self::P2_GOOD => [] ];
 
 		$result = $this->doRequest(
 			[
@@ -342,11 +338,7 @@ class CheckConstraintParametersTest extends ApiTestCase {
 	}
 
 	public function testReportForConstraintAndPropertyOverlapping() {
-		$this->checkConstraintParametersOnPropertyId = function ( $propertyId ) {
-			return [
-				self::P2_GOOD => [],
-			];
-		};
+		$this->checkConstraintParametersOnPropertyId = static fn () => [ self::P2_GOOD => [] ];
 		// $this->checkConstraintParametersOnConstraintId not set:
 		// API should reuse result from property check
 

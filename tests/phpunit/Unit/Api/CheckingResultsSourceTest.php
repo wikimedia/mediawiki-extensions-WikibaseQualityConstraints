@@ -94,9 +94,10 @@ class CheckingResultsSourceTest extends \MediaWikiUnitTestCase {
 		)->getArray();
 
 		$this->assertCount( 4, $results );
-		$this->assertCount( 4, array_unique( array_map( function ( CheckResult $result ) {
-			return $result->getContextCursor()->getEntityId();
-		}, $results ) ) );
+		$this->assertCount( 4, array_unique( array_map(
+			static fn ( CheckResult $result ) => $result->getContextCursor()->getEntityId(),
+			$results
+		) ) );
 		foreach ( $results as $result ) {
 			$this->assertSame( Context::TYPE_STATEMENT, $result->getContextCursor()->getType() );
 			$this->assertSame( 'P1', $result->getContextCursor()->getSnakPropertyId() );
@@ -129,7 +130,7 @@ class CheckingResultsSourceTest extends \MediaWikiUnitTestCase {
 			->onlyMethods( [ 'checkAgainstConstraintsOnEntityId', 'checkAgainstConstraintsOnClaimId' ] );
 		$delegatingConstraintChecker = $mock->getMock();
 		$delegatingConstraintChecker->method( 'checkAgainstConstraintsOnEntityId' )
-			->willReturnCallback( function (
+			->willReturnCallback( static function (
 				EntityId $entityId,
 				?array $constraintIds = null,
 				?callable $defaultResultsPerContext = null,
