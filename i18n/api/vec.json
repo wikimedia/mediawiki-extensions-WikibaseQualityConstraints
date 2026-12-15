@@ -1,0 +1,30 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-wbcheckconstraints-summary": "El ezegue controłi dei vincołi su cualsiasi entità che te vol e el torna el rizultato.",
+	"apihelp-wbcheckconstraints-param-id": "Elenco de ID de łe entità da cui otèner i dati. Separa i vałori co «|» o un separador ałternativo.",
+	"apihelp-wbcheckconstraints-param-claimid": "Elenco de GUID che identìfega na dichiarasion par controłar un raporto de vincoło. Separa i vałori co «|».",
+	"apihelp-wbcheckconstraints-param-constraintid": "Fiłtro facołtativo par tornar soło i vincołi che ga l’ID de vincoło indicà.",
+	"apihelp-wbcheckconstraints-param-status": "Fiłtro facołtativo par tornar soło i rizultati dei controłi coi stati sełesionà.\n\nNota che soło i rizultati pai stati «violation», «warning», «suggestion» e «bad-parameters» i vien salvà inte ła cache, donca łe richieste che łe sełesiona altri stati no łe beneficia de ła cache.",
+	"apihelp-wbcheckconstraints-paramvalue-status-compliance": "Ła dichiarasion ła sodìsfa el vincoło.",
+	"apihelp-wbcheckconstraints-paramvalue-status-violation": "Ła dichiarasion ła vioła el vincoło.",
+	"apihelp-wbcheckconstraints-paramvalue-status-exception": "L’entità sojeto de ła dichiarasion ła xe na ecesion conosesta al vincoło.",
+	"apihelp-wbcheckconstraints-paramvalue-status-todo": "El vincoło no’l xe inplementà.",
+	"apihelp-wbcheckconstraints-paramvalue-status-bad-parameters": "I paràmetri del vincoło i xe danexà.",
+	"apihelp-wbcheckconstraints-paramvalue-status-deprecated": "El vincoło no’l xe stà controłà parché ła dichiarasion ła xe deprecà.",
+	"apihelp-wbcheckconstraints-paramvalue-status-warning": "Ła dichiarasion ła vioła el vincoło, ma el vincoło no’l xe obligatorio.",
+	"apihelp-wbcheckconstraints-paramvalue-status-suggestion": "Ła dichiarasion ła vioła el vincoło, ma el vincoło el xe soło un consejio.",
+	"apihelp-wbcheckconstraints-paramvalue-status-not-in-scope": "El vincoło no’l vien controłà su sto tipo de snak (snak prinsipałe, cuałifegador o referensa), donca el controło del vincoło el vien saltà.",
+	"apihelp-wbcheckconstraintparameters-summary": "El controła i paràmetri dei vincołi de łe dichiarasion de vincoło.",
+	"apihelp-wbcheckconstraintparameters-extended-description": "Se połe indicar uno o tuti do i paràmetri <var>property</var> e <var>constraintid</var>; sarà controłà tuti i vincołi sełesionà tramite uno dei paràmetri.",
+	"apihelp-wbcheckconstraintparameters-param-propertyid": "Elenco de ID de proprietà da controłar. Tute łe dichiarasion de vincoło de ste proprietà łe vegnarà controłà.\n\nSe sto paràmetro el xe indicà, no’l ga da èsar vodo.",
+	"apihelp-wbcheckconstraintparameters-param-constraintid": "Elenco de ID dei vincołi (GUID de łe dichiarasion de vincoło) da controłar.\n\nSe sto paràmetro el xe indicà, no’l ga da èsar vodo.",
+	"apihelp-wbcheckconstraints-example-1": "Controła tuti i vincołi sui ełementi Q5 e Q42.",
+	"apihelp-wbcheckconstraints-example-2": "Controła tuti i vincołi su na dichiarasion sìngoła.",
+	"apihelp-wbcheckconstraints-example-3": "Controła un vincoło particołar su l’ełemento Q2.",
+	"apihelp-wbcheckconstraintparameters-example-propertyid-1": "Controła i paràmetri de tuti i vincołi de na proprietà.",
+	"apihelp-wbcheckconstraintparameters-example-constraintid-2": "Controła i paràmetri de do vincołi particołari."
+}
