@@ -62,9 +62,9 @@ class CheckResultsRendererTest extends \PHPUnit\Framework\TestCase {
 		$valueFormatter = $this->createMock( ValueFormatter::class );
 
 		$userLanguageCode = 'de-at';
-		$languageFallbackChain = $this->createConfiguredMock( TermLanguageFallbackChain::class, [
-			'getFetchLanguageCodes' => [ 'de-at', 'de', 'en' ],
-		] );
+		$languageFallbackChain = $this->createMock( TermLanguageFallbackChain::class );
+		$languageFallbackChain->method( 'getFetchLanguageCodes' )
+			->willReturn( [ $userLanguageCode, 'de', 'en' ] );
 
 		return new CheckResultsRenderer(
 			$entityTitleLookup,

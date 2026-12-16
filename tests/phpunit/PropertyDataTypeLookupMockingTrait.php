@@ -12,11 +12,10 @@ use Wikibase\DataModel\Services\Lookup\PropertyDataTypeLookup;
 trait PropertyDataTypeLookupMockingTrait {
 
 	protected function mockPropertyDataTypeLookup() {
-		$propertyDataTypeLookup = $this->createMock( PropertyDataTypeLookup::class );
-		$propertyDataTypeLookup->expects( $this->any() )
-			->method( 'getDataTypeIdForProperty' )
+		$lookup = $this->createMock( PropertyDataTypeLookup::class );
+		$lookup->method( 'getDataTypeIdForProperty' )
 			->willReturn( 'any_value' );
-		$this->setService( 'WikibaseRepo.PropertyDataTypeLookup', $propertyDataTypeLookup );
+		$this->setService( 'WikibaseRepo.PropertyDataTypeLookup', $lookup );
 	}
 
 }

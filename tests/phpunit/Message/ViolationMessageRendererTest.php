@@ -51,9 +51,9 @@ class ViolationMessageRendererTest extends \PHPUnit\Framework\TestCase {
 		$languageNameUtils->method( 'getLanguageName' )
 			->with( 'pt', $userLanguageCode )
 			->willReturn( 'Portuguese' );
-		$languageFallbackChain = $this->createConfiguredMock( TermLanguageFallbackChain::class, [
-			'getFetchLanguageCodes' => [ $userLanguageCode ],
-		] );
+		$languageFallbackChain = $this->createMock( TermLanguageFallbackChain::class );
+		$languageFallbackChain->method( 'getFetchLanguageCodes' )
+			->willReturn( [ $userLanguageCode ] );
 		$config ??= new HashConfig( [
 			'WBQualityConstraintsConstraintCheckedOnMainValueId' => 'Q1',
 			'WBQualityConstraintsConstraintCheckedOnQualifiersId' => 'Q2',

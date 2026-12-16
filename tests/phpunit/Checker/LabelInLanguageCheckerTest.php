@@ -100,11 +100,9 @@ class LabelInLanguageCheckerTest extends \MediaWikiIntegrationTestCase {
 
 	private function getConstraintMock( array $parameters ): Constraint {
 		$mock = $this->createMock( Constraint::class );
-		$mock->expects( $this->any() )
-			->method( 'getConstraintParameters' )
+		$mock->method( 'getConstraintParameters' )
 			->willReturn( $parameters );
-		$mock->expects( $this->any() )
-			->method( 'getConstraintTypeItemId' )
+		$mock->method( 'getConstraintTypeItemId' )
 			->willReturn( 'Q108139345' );
 
 		return $mock;
