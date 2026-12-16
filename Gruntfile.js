@@ -1,7 +1,7 @@
-/* eslint-env node */
+'use strict';
 
 module.exports = function ( grunt ) {
-	var conf = grunt.file.readJSON( 'extension.json' );
+	const conf = grunt.file.readJSON( 'extension.json' );
 
 	grunt.loadNpmTasks( 'grunt-eslint' );
 	grunt.loadNpmTasks( 'grunt-banana-checker' );
@@ -15,13 +15,7 @@ module.exports = function ( grunt ) {
 			options: {
 				cache: true
 			},
-			all: [
-				'**/*.{js,json}',
-				'!Gruntfile.js',
-				'!tests/coverage/**',
-				'!node_modules/**',
-				'!vendor/**'
-			]
+			all: [ '.' ]
 		},
 		banana: Object.assign(
 			conf.MessagesDirs,
@@ -45,6 +39,8 @@ module.exports = function ( grunt ) {
 				'!vendor/**'
 			]
 		},
+		// The grunt-jasmine-nodejs task requires this name.
+		// eslint-disable-next-line camelcase
 		jasmine_nodejs: {
 			all: {
 				options: {

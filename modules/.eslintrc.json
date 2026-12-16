@@ -1,0 +1,18 @@
+{
+	"root": true,
+	"extends": [
+		"wikimedia/client",
+		"wikimedia/mediawiki"
+	],
+	"env": {
+		"jquery": true
+	},
+	"globals": {
+		"mediaWiki": "readonly",
+		"wikibase": "readonly"
+	},
+	"rules": {
+		"max-len": "off",
+		"no-underscore-dangle": "off"
+	}
+}
