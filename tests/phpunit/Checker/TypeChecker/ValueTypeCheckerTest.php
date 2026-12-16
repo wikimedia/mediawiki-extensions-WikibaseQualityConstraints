@@ -3,7 +3,6 @@
 namespace WikibaseQuality\ConstraintReport\Tests\Checker\TypeChecker;
 
 use DataValues\StringValue;
-use Psr\Log\NullLogger;
 use Wikibase\DataModel\Entity\EntityIdValue;
 use Wikibase\DataModel\Entity\ItemId;
 use Wikibase\DataModel\Entity\NumericPropertyId;
@@ -21,8 +20,6 @@ use WikibaseQuality\ConstraintReport\Tests\Checker\PropertyResolvingMediaWikiInt
 use WikibaseQuality\ConstraintReport\Tests\ConstraintParameters;
 use WikibaseQuality\ConstraintReport\Tests\Fake\FakeSnakContext;
 use WikibaseQuality\ConstraintReport\Tests\ResultAssertions;
-use Wikimedia\Stats\Emitters\NullEmitter;
-use Wikimedia\Stats\StatsCache;
 use Wikimedia\Stats\StatsFactory;
 
 /**
@@ -76,7 +73,7 @@ class ValueTypeCheckerTest extends PropertyResolvingMediaWikiIntegrationTestCase
 				$this->lookup,
 				self::getDefaultConfig(),
 				new DummySparqlHelper(),
-				new StatsFactory( new StatsCache(), new NullEmitter(), new NullLogger() )
+				StatsFactory::newNull()
 			),
 			self::getDefaultConfig()
 		);

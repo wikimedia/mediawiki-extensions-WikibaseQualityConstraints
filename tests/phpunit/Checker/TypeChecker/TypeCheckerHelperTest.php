@@ -2,7 +2,6 @@
 
 namespace WikibaseQuality\ConstraintReport\Tests\Checker\TypeChecker;
 
-use Psr\Log\NullLogger;
 use Wikibase\DataModel\Entity\EntityIdValue;
 use Wikibase\DataModel\Entity\ItemId;
 use Wikibase\DataModel\Entity\NumericPropertyId;
@@ -19,8 +18,6 @@ use WikibaseQuality\ConstraintReport\ConstraintCheck\Helper\DummySparqlHelper;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Helper\SparqlHelper;
 use WikibaseQuality\ConstraintReport\ConstraintCheck\Helper\TypeCheckerHelper;
 use WikibaseQuality\ConstraintReport\Tests\ConstraintParameters;
-use Wikimedia\Stats\Emitters\NullEmitter;
-use Wikimedia\Stats\StatsCache;
 use Wikimedia\Stats\StatsFactory;
 
 /**
@@ -49,7 +46,7 @@ class TypeCheckerHelperTest extends \PHPUnit\Framework\TestCase {
 			$entityLookup ?: new InMemoryEntityLookup(),
 			self::getDefaultConfig(),
 			$sparqlHelper ?: new DummySparqlHelper(),
-			new StatsFactory( new StatsCache(), new NullEmitter(), new NullLogger() )
+			StatsFactory::newNull()
 		);
 	}
 
