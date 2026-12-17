@@ -3,7 +3,6 @@
 namespace WikibaseQuality\ConstraintReport\Tests\Specials;
 
 use DataValues\StringValue;
-use HamcrestPHPUnitIntegration;
 use MediaWiki\Config\MultiConfig;
 use MediaWiki\Exception\PermissionsError;
 use MediaWiki\MediaWikiServices;
@@ -32,8 +31,6 @@ use Wikimedia\Stats\StatsFactory;
  * @license GPL-2.0-or-later
  */
 class SpecialConstraintReportTest extends SpecialPageTestBase {
-	use HamcrestPHPUnitIntegration;
-
 	use DefaultConfig;
 
 	/**
@@ -130,11 +127,11 @@ class SpecialConstraintReportTest extends SpecialPageTestBase {
 
 		// assert matchers
 		[ $output ] = $this->executeSpecialPage( $subPage, $request, $userLanguage );
-		foreach ( $matchers as $key => $matcher ) {
-			$this->assertThatHamcrest(
-				"Failed to assert output: $key",
+		foreach ( $matchers as $key => $regex ) {
+			$this->assertMatchesRegularExpression(
+				$regex,
 				$output,
-				is( htmlPiece( havingChild( $matcher ) ) )
+				"Failed to assert output: $key"
 			);
 		}
 	}
@@ -145,39 +142,20 @@ class SpecialConstraintReportTest extends SpecialPageTestBase {
 		$matchers = [];
 
 		// Empty input
-		$matchers['explanationOne'] = both( withTagName( 'p' ) )
-			->andAlso( havingTextContents( '(wbqc-constraintreport-explanation-part-one)' ) );
+		$matchers['explanationOne'] = '/<p>\(wbqc-constraintreport-explanation-part-one\)<\/p>/';
 
-		$matchers['explanationTwo'] = both( withTagName( 'p' ) )
-			->andAlso( havingTextContents( '(wbqc-constraintreport-explanation-part-two)' ) );
+		$matchers['explanationTwo'] = '/<p>\(wbqc-constraintreport-explanation-part-two\)<\/p>/';
 
-		$matchers['entityId'] = both(
-			tagMatchingOutline( '<div class="wbqc-constraintreport-form-entity-id"/>' )
-		)->andAlso(
-			havingChild( tagMatchingOutline(
-				'<input
-					placeholder="(wbqc-constraintreport-form-entityid-placeholder)"
-					name="entityid"/>'
-			) )
-		);
+		$matchers['entityId'] = "/<div [^>]+\bclass='[^']+wbqc-constraintreport-form-entity-id[^']+'[^>]+>.+" .
+			"<input [^>]+\bname='entityid'[^>]+\bplaceholder='\(wbqc-constraintreport-form-entityid-placeholder\)'[^>]+>/";
 
-		$matchers['submit'] = both(
-			tagMatchingOutline( '<button type="submit"/>' )
-		)->andAlso(
-			havingChild( allOf(
-				withTagName( 'span' ),
-				havingTextContents( '(wbqc-constraintreport-form-submit-label)' )
-			) )
-		);
+		$matchers['submit'] = "/<button type='submit'[^>]+>.+<span[^>]+>\(wbqc-constraintreport-form-submit-label\)<\/span>/";
 
 		$cases[ 'empty' ] = [ '', [], $userLanguage, $matchers ];
 
 		// Invalid input
-		$matchers['error'] = both(
-			tagMatchingOutline(
-				'<p class="wbqc-constraintreport-notice wbqc-constraintreport-notice-error"/>'
-			)
-		)->andAlso( havingTextContents( '(wbqc-constraintreport-invalid-entity-id)' ) );
+		$matchers['error'] = '/<p class="wbqc-constraintreport-notice wbqc-constraintreport-notice-error">' .
+			'\(wbqc-constraintreport-invalid-entity-id\)<\/p>/';
 
 		$cases[ 'invalid input 1' ] = [ 'Qwertz', [], $userLanguage, $matchers ];
 		$cases[ 'invalid input 2' ] = [ '300', [], $userLanguage, $matchers ];
@@ -187,11 +165,8 @@ class SpecialConstraintReportTest extends SpecialPageTestBase {
 		// Valid input but entity does not exist
 		unset( $matchers[ 'error' ] );
 
-		$matchers['error'] = both(
-			tagMatchingOutline(
-				'<p class="wbqc-constraintreport-notice wbqc-constraintreport-notice-error"/>'
-			)
-		)->andAlso( havingTextContents( '(wbqc-constraintreport-not-existent-entity)' ) );
+		$matchers['error'] = '/<p class="wbqc-constraintreport-notice wbqc-constraintreport-notice-error">' .
+			'\(wbqc-constraintreport-not-existent-entity\)<\/p>/';
 
 		$cases[ 'valid input - not existing item' ] = [
 			self::NOT_EXISTENT_ITEM_ID,
@@ -203,63 +178,27 @@ class SpecialConstraintReportTest extends SpecialPageTestBase {
 		// Valid input and entity exists
 		unset( $matchers[ 'error' ] );
 
-		$matchers['result for'] = both(
-			withTagName( 'h3' )
-		)->andAlso(
-			havingTextContents( containsString( '(wbqc-constraintreport-result-headline)(word-separator)' ) )
-		);
+		$matchers['result for'] = '/<h3>\(wbqc-constraintreport-result-headline\)\(word-separator\)</';
 
-		$matchers['result table'] = tagMatchingOutline(
-			'<table class="wikitable sortable"/>'
-		);
+		$matchers['result table'] = '/<table class="wikitable sortable">/';
 
-		$matchers['column status'] = both(
-			tagMatchingOutline( '<th role="columnheader button"/>' )
-		)->andAlso(
-			havingTextContents( '(wbqc-constraintreport-result-table-header-status)' )
-		);
+		$matchers['column status'] =
+			'/<th role="columnheader button">\(wbqc-constraintreport-result-table-header-status\)<\/th>/';
 
-		$matchers['column property'] = both(
-			tagMatchingOutline( '<th role="columnheader button"/>' )
-		)->andAlso(
-			havingTextContents( '(wbqc-constraintreport-result-table-header-property)' )
-		);
+		$matchers['column property'] =
+			'/<th role="columnheader button">\(wbqc-constraintreport-result-table-header-property\)<\/th>/';
 
-		$matchers['column message'] = both(
-			tagMatchingOutline( '<th role="columnheader button"/>' )
-		)->andAlso(
-			havingTextContents( '(wbqc-constraintreport-result-table-header-message)' )
-		);
+		$matchers['column message'] =
+			'/<th role="columnheader button">\(wbqc-constraintreport-result-table-header-message\)<\/th>/';
 
-		$matchers['column constraint'] = both(
-			tagMatchingOutline( '<th role="columnheader button"/>' )
-		)->andAlso(
-			havingTextContents( '(wbqc-constraintreport-result-table-header-constraint)' )
-		);
+		$matchers['column constraint'] =
+			'/<th role="columnheader button">\(wbqc-constraintreport-result-table-header-constraint\)<\/th>/';
 
-		$matchers['value status - warning'] = both(
-			tagMatchingOutline( '<span class="wbqc-status wbqc-status-warning"/>' )
-		)->andAlso(
-			havingChild(
-				both(
-					withTagName( 'label' )
-				)->andAlso(
-					havingTextContents( '(wbqc-constraintreport-status-warning)' )
-				)
-			)
-		);
+		$matchers['value status - warning'] = '/<span class="wbqc-status wbqc-status-warning">.+' .
+			'<label[^>]+>\(wbqc-constraintreport-status-warning\)<\/label>/';
 
-		$matchers['value status - compliance'] = both(
-			tagMatchingOutline( '<span class="wbqc-status wbqc-status-compliance"/>' )
-		)->andAlso(
-			havingChild(
-				both(
-					withTagName( 'label' )
-				)->andAlso(
-					havingTextContents( '(wbqc-constraintreport-status-compliance)' )
-				)
-			)
-		);
+		$matchers['value status - compliance'] = '/<span class="wbqc-status wbqc-status-compliance">' .
+			'<label[^>]+>\(wbqc-constraintreport-status-compliance\)<\/label>/';
 
 		$cases[ 'valid input - existing item' ] = [ '$id', [], $userLanguage, $matchers ];
 
