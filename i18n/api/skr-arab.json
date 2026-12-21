@@ -1,0 +1,30 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-wbcheckconstraints-summary": "کہیں وی ہستی تے پابندی جانچاں کر تے نتیجہ واپس کریندی ہے جیڑھی تسیں چاہندے ہو۔",
+	"apihelp-wbcheckconstraints-param-id": "اوہناں ہستیاں دی ID فہرست جیندے توں ڈیٹا گھنݨا ہے۔ قدراں '|' یا متبادل نال وکھ کرو۔",
+	"apihelp-wbcheckconstraints-param-claimid": "پابندی رپورٹ چیک کرݨ کیتے دعوے دی شناخت کرݨ آلی GUID فہرست۔ قدراں '|' نال وکھ کرو۔",
+	"apihelp-wbcheckconstraints-param-constraintid": "اختیاری فلٹر صرف او پابندیاں واپس کرݨ کیتے جیندے کول متعین پابندی ID ہووے۔",
+	"apihelp-wbcheckconstraints-param-status": "اختیاری فلٹر جیہڑا صرف منتخب حیثیتاں آلے جانچ نتائج واپس کرے۔\n\nنوٹ کرو جو صرف 'violation'، 'warning'، 'suggestion' تے 'bad-parameters' حیثیتاں دے نتائج کیش تھیندن، ایں سانگے اوہ درخواستاں جیہڑیاں انہاں چار توں ودھ کوئی حیثیت منتخب کرین، کیشنگ توں فائدہ کائنی گھندیاں۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-compliance": "بیان پابندی پوری کریندا ہے۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-violation": "بیان پابندی دی خلاف ورزی کریندا ہے۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-exception": "بیان دی موضوع شے پابندی دی معلوم استثنا ہے۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-todo": "پابندی لاگو کائنی کیتی ڳئی۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-bad-parameters": "پابندی پیرامیٹر ٹٹے ہوئے ہن۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-deprecated": "پابندی جانچی کائنی ڳئی کیوں جو بیان منسوخ ہے۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-warning": "بیان پابندی دی خلاف ورزی کریندے، پر پابندی لازمی کائنی۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-suggestion": "بیان پابندی دی خلاف ورزی کریندے، پر پابندی صرف تجویز ہے۔",
+	"apihelp-wbcheckconstraints-paramvalue-status-not-in-scope": "پابندی ایں قسم دے snak (مرکزی snak، اہلیت کنندہ یا حوالہ) تے جانچی کائنی ویندی، ایں سانگے پابندی دی جانچ چھوڑ ݙتی ویندی ہے۔",
+	"apihelp-wbcheckconstraintparameters-summary": "پابندی بیاناں دے پابندی پیرامیٹر جانچیندے۔",
+	"apihelp-wbcheckconstraintparameters-extended-description": "<var>property</var> تے <var>constraintid</var> پیرامیٹراں وچوں کہیں ہک یا ݙوہائیں دی وضاحت کیتی ونڄ سڳدی ہے؛ کہیں وی پیرامیٹر نال منتخب ساریاں پابندیاں جانچیاں ویسن۔",
+	"apihelp-wbcheckconstraintparameters-param-propertyid": "جانچݨ سانگے خاصیت شناختاں دی فہرست۔ انہاں خاصیتاں دے سارے پابندی بیان جانچے ویسن۔\n\nجے اے پیرامیٹر مقرر کیتا ونڄے تاں اے خالی کائنی ہووݨا چاہیدا۔",
+	"apihelp-wbcheckconstraintparameters-param-constraintid": "جانچݨ سانگے پابندی شناختاں (پابندی بیان GUIDs) دی فہرست۔\n\nجے اے پیرامیٹر مقرر کیتا ونڄے تاں اے خالی کائنی ہووݨا چاہیدا۔",
+	"apihelp-wbcheckconstraints-example-1": "شےآں Q5 تے Q42 تے ساریاں پابندیاں جانچو۔",
+	"apihelp-wbcheckconstraints-example-2": "ہک بیان تے ساریاں پابندیاں جانچو۔",
+	"apihelp-wbcheckconstraints-example-3": "شے Q2 تے ہک خاص پابندی جانچو۔",
+	"apihelp-wbcheckconstraintparameters-example-propertyid-1": "خاصیت تے ساریاں پابندیاں دے پابندی پیرامیٹر جانچو۔",
+	"apihelp-wbcheckconstraintparameters-example-constraintid-2": "ݙو خاص پابندیاں دے پابندی پیرامیٹر جانچو۔"
+}
