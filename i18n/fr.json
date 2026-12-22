@@ -91,7 +91,7 @@
 	"wbqc-violation-message-parameter-single": "Le paramètre « $1 » ne doit avoir qu’une seule valeur.",
 	"wbqc-violation-message-parameter-single-per-language": "Le paramètre « $1 » doit avoir une seule valeur par langue, mais il a plusieurs valeurs pour $2 ($3).",
 	"wbqc-violation-message-parameter-oneof": "Le paramètre « $1 » doit être {{PLURAL:$2|1=$4|2=soit $4, soit $5|une des valeurs suivantes : $3}}.",
-	"wbqc-violation-message-parameter-regex": "$1 n’est pas une expression régulière valide.",
+	"wbqc-violation-message-parameter-regex": "$1 n’est pas une expression rationnelle valide.",
 	"wbqc-violation-message-sparql-error": "La requête SPARQL a abouti à une erreur.",
 	"wbqc-violation-message-parameters-error-unknown": "Les paramètres de cette contrainte n’ont pas pu être importés.",
 	"wbqc-violation-message-parameters-error-toolong": "Les paramètres de cette contrainte n’ont pas pu être importés parce qu’ils sont trop longs.",
