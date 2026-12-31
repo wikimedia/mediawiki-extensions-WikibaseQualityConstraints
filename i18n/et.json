@@ -30,6 +30,7 @@
 	"wbqc-constraintreport-result-table-header-constraint": "Kitsendus",
 	"wbqc-issues-short": "Probleemid",
 	"wbqc-issues-long": "Sellel avaldusel on mõned probleemid.",
+	"wbqc-potentialissue-heading": "Võimalik probleem",
 	"wbqc-potentialissues-short": "Võimalikud probleemid",
 	"wbqc-potentialissues-long": "Sellel avaldusel on mõned võimalikud probleemid.",
 	"wbqc-suggestions-short": "Soovitused",
@@ -125,5 +126,9 @@
 	"wbqc-violation-message-language": "Avaldus omadusega $1 peaks olema ainult lekseemil, mille keeleks on määratud {{PLURAL:$2|1=$4.|2=kas $4 või $5.|üks järgmistest: $3}}",
 	"wbqc-violation-message-label-lacking": "Olemil omadusega $1 peaks olema ka silt vähemalt {{PLURAL:$2|1=selles keeles: $4.|ühes järgmistest keeltest: $3}}",
 	"wbqc-violation-message-property-scope": "Omadust $1 ei peaks kasutama selles kohas ($2). {{PLURAL:$3|Seda omadust sobib kasutada ainult $5.|Ainsad sobivad kohad sellele omadusele on järgmised: $4}}",
-	"wbqc-violation-message-exception": "See olem on selle kitsenduse teadaolev erand ja see on erandina märgitud."
+	"wbqc-violation-message-exception": "See olem on selle kitsenduse teadaolev erand ja see on erandina märgitud.",
+	"right-wbqc-check-constraints": "Kontrollida üksustes kitsendusi",
+	"action-wbqc-check-constraints": "üksustes kitsendusi kontrollida",
+	"right-wbqc-check-constraints-uncached": "Kasutada lehekülge Special:ConstraintReport, et kontrollida üksustes kitsendusi",
+	"action-wbqc-check-constraints-uncached": "kasutada lehekülge Special:ConstraintReport, et kontrollida üksustes kitsendusi"
 }
